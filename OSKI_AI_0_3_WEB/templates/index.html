@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSKI AI 0.3</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="layout">
+<aside class="sidebar"><div class="brand">OSKI AI</div><div class="sub">Asystent programistyczny</div>
+<button id="newChat">＋ Nowa rozmowa</button><button id="saveChat">Zapisz rozmowę</button>
+<h3>Zapisane rozmowy</h3><div id="chatList" class="list"></div>
+<h3>Projekty</h3><div id="projectList" class="list"></div>
+<div class="sidebottom"><div class="model">Model: {{ model }}</div><div id="status" class="status">Sprawdzanie...</div>
+<div class="actions"><button id="startAI" class="small primary">URUCHOM AI</button><button id="stopAI" class="small">ZATRZYMAJ</button></div></div></aside>
+<main><header><div><h1 id="heading">OSKI AI — Nowa rozmowa</h1><p>Twoje projekty i rozmowy są zapisywane na serwerze.</p></div><div class="pill">{{ model }}</div></header>
+<div id="messages" class="messages"><div class="welcome"><b>OSKI AI</b><p>Cześć! Opisz projekt lub zadaj pytanie.</p></div></div>
+<section class="monitor"><div><label>Czas pracy AI</label><strong id="timer">00:00</strong><span id="state">Gotowy</span></div>
+<div class="progress"><div class="progresshead"><label>Postęp generowania (szacunek)</label><b id="percent">0%</b></div><div class="track"><div id="bar"></div></div><canvas id="graph" width="600" height="48"></canvas></div></section>
+<form id="promptForm"><textarea id="prompt" rows="2" placeholder="Napisz, co mam stworzyć lub wyjaśnić..." required></textarea><button id="send" class="primary">Wyślij</button></form>
+</main></div>
+{% if password_required %}<div id="login" class="overlay"><div class="loginbox"><h2>OSKI AI — logowanie</h2><p>Wpisz hasło ustawione na serwerze.</p><input id="password" type="password" placeholder="Hasło dostępu"><button id="loginBtn" class="primary">Zaloguj</button><small id="loginError"></small></div></div>{% endif %}
+<script src="/static/app.js"></script></body></html>
